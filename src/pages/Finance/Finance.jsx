@@ -5,8 +5,9 @@ import {
 } from 'lucide-react';
 import { useAppData } from '../../context/AppDataContext.jsx';
 import { useModal } from '../../context/ModalContext.jsx';
-import { FX_RATES, TX_ICONS } from '../../data/constants.js';
-import { Icon } from '../../data/iconMap.jsx';
+import { FX_RATES } from '../../data/constants.js';
+// TX_ICONS
+// import { Icon } from '../../data/iconMap.jsx';
 import BankCard from '../../components/BankCard/BankCard.jsx';
 import styles from './Finance.module.css';
 
