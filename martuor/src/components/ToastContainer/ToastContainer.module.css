@@ -1,0 +1,17 @@
+.container{position:fixed;bottom:28px;right:28px;z-index:2000;display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%;}
+.toast{
+  background:var(--surface-2);border:1px solid var(--border-strong);border-radius:14px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px -15px rgba(0,0,0,.7);
+  animation:slideUp .4s cubic-bezier(.19,1,.22,1);backdrop-filter:blur(12px);
+}
+@keyframes slideUp{from{transform:translateY(26px) scale(.97);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
+.icon{width:30px;height:30px;border-radius:9px;background:var(--surface-3);display:flex;align-items:center;justify-content:center;color:var(--white);flex-shrink:0;}
+.icon svg{width:16px;height:16px;}
+.toast.error .icon{background:#fff;color:#000;}
+.msg{font-size:.82rem;color:var(--g200);flex:1;}
+.closeBtn{background:none;border:none;color:var(--g500);cursor:pointer;padding:4px;}
+.closeBtn svg{width:16px;height:16px;}
+
+@media (max-width:680px){
+  .container{right:14px;left:14px;max-width:none;bottom:calc(96px + env(safe-area-inset-bottom,0px));}
+}

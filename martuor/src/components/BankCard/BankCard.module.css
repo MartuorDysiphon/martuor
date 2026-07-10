@@ -1,0 +1,43 @@
+.bankCard{
+  min-width:330px;max-width:330px;height:196px;border-radius:20px;padding:24px;
+  color:#fff;position:relative;overflow:hidden;cursor:pointer;flex-shrink:0;
+  box-shadow:0 20px 45px -15px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .4s var(--ease);
+  display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(255,255,255,.08);
+}
+.bankCard:hover{transform:translateY(-6px) scale(1.015);}
+.bankCard::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 55%),
+             radial-gradient(circle at 90% 110%,rgba(255,255,255,.10),transparent 55%);
+}
+.top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;}
+.bank{font-family:var(--font-d);font-weight:600;font-size:1.02rem;letter-spacing:-.01em;}
+.type{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;opacity:.7;font-weight:600;margin-top:2px;}
+.chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.2));position:relative;z-index:1;}
+.mid{position:relative;z-index:1;}
+.number{font-size:clamp(.85rem,.7rem + .5vw,1.08rem);letter-spacing:2.5px;font-weight:500;font-family:'Space Grotesk',monospace;}
+.number span{opacity:.55;margin-right:6px;}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;}
+.holder{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;opacity:.85;font-weight:500;}
+.balance{font-family:var(--font-d);font-size:1.3rem;font-weight:600;margin-top:2px;}
+.expiry{font-size:.68rem;opacity:.75;text-align:right;}
+.wave{position:absolute;bottom:-40%;right:-15%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none;}
+
+@media (max-width:1080px){
+  .bankCard{min-width:280px;max-width:280px;}
+}
+@media (max-width:680px){
+  .bankCard{min-width:264px;max-width:264px;height:180px;padding:20px;}
+  .balance{font-size:1.15rem;}
+}
+@media (max-width:480px){
+  .bankCard{min-width:236px;max-width:236px;height:168px;padding:18px;}
+  .bank{font-size:.9rem;}
+  .balance{font-size:1rem;}
+}
+@media (max-width:360px){
+  .bankCard{min-width:210px;max-width:210px;height:158px;padding:16px;}
+  .number{letter-spacing:1.5px;}
+}

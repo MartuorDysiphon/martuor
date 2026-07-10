@@ -1,0 +1,9 @@
+.overlay{
+  position:fixed;inset:0;z-index:500;pointer-events:none;
+  backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
+  background:rgba(0,0,0,0);transition:backdrop-filter .35s ease, background .35s ease;
+}
+.overlay.active{
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(0,0,0,.25);
+}

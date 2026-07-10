@@ -1,0 +1,5 @@
+/* Page-specific spacing hook; shared visual primitives (cards, buttons, tables, etc.)
+   live in src/styles/globals.css so every page stays visually consistent. */
+.page{
+  display:block;
+}

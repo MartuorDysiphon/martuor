@@ -1,0 +1,73 @@
+.page{display:block;}
+
+.carouselWrap{position:relative;margin-bottom:18px;}
+.carouselContainer{overflow:hidden;border-radius:var(--radius);padding:6px 0;}
+.carouselTrack{display:flex;gap:18px;transition:transform .6s var(--ease);padding:4px 2px;}
+
+.addCardTile{
+  min-width:200px;max-width:200px;height:196px;border-radius:20px;border:1.5px dashed var(--border-strong);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--g400);
+  cursor:pointer;transition:all .3s var(--ease);flex-shrink:0;
+}
+.addCardTile:hover{border-color:#fff;color:#fff;background:var(--surface-2);}
+.addCardTile svg{width:26px;height:26px;}
+.addCardTile span{font-size:.78rem;font-weight:600;}
+
+.dots{display:flex;gap:7px;justify-content:center;margin-top:14px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--surface-4);cursor:pointer;transition:all .3s var(--ease);}
+.dotActive{background:#fff;width:22px;border-radius:4px;}
+
+.summaryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0;}
+
+.fxWidget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:26px;}
+.fxRow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-bottom:16px;min-width:0;}
+.fxSwap{width:38px;height:38px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface-3);color:var(--g200);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s var(--ease);margin-bottom:2px;}
+.fxSwap svg{width:16px;height:16px;}
+.fxSwap:hover{background:#fff;color:#000;transform:rotate(180deg);}
+.fxResult{padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--g300);}
+.fxResult strong{color:#fff;font-family:var(--font-d);font-size:1.1rem;}
+
+.quickpayGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:8px 0 6px;}
+.quickpayTile{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:18px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  cursor:pointer;transition:all .3s var(--ease);
+}
+.quickpayTile:hover{border-color:var(--border-strong);background:var(--surface-2);transform:translateY(-3px);}
+.qpIcon{width:40px;height:40px;border-radius:11px;background:var(--surface-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--white);}
+.qpIcon svg{width:18px;height:18px;}
+.qpLabel{font-size:.78rem;font-weight:600;color:var(--g200);}
+
+.subRow{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--border);}
+.subRow:last-child{border-bottom:none;}
+.subIcon{width:40px;height:40px;border-radius:11px;background:var(--surface-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--white);flex-shrink:0;}
+.subIcon svg{width:18px;height:18px;}
+.subInfo{flex:1;min-width:0;}
+.subName{font-weight:600;font-size:.85rem;color:var(--white);}
+.subCat{font-size:.72rem;color:var(--g500);}
+.subCost{text-align:right;font-family:var(--font-d);font-weight:600;font-size:.9rem;color:var(--white);min-width:80px;}
+.subCost small{display:block;font-family:var(--font-b);font-weight:400;font-size:.65rem;color:var(--g500);}
+
+.toggle{width:38px;height:22px;border-radius:100px;background:var(--surface-4);position:relative;cursor:pointer;transition:all .3s var(--ease);flex-shrink:0;}
+.toggleOn{background:#fff;}
+.toggle::after{content:'';width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:all .3s var(--ease);}
+.toggleOn::after{background:#000;left:19px;}
+
+@media (max-width:1080px){
+  .fxRow{grid-template-columns:1fr;}
+  .fxSwap{justify-self:center;transform:rotate(90deg);}
+  .fxSwap:hover{transform:rotate(270deg);}
+  .quickpayGrid{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:680px){
+  .summaryGrid{grid-template-columns:1fr 1fr;}
+  .quickpayGrid{grid-template-columns:repeat(2,1fr);}
+  .fxWidget{padding:18px;}
+  .subRow{flex-wrap:wrap;}
+  .subCost{min-width:0;order:3;margin-left:52px;}
+}
+@media (max-width:480px){
+  .summaryGrid{grid-template-columns:1fr;}
+  .quickpayTile{padding:14px 12px;}
+  .quickpayGrid{grid-template-columns:repeat(2,1fr);gap:9px;}
+}

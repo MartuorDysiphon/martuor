@@ -1,0 +1,10 @@
+.bankGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px;}
+.bankPick{border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;border:1.5px solid var(--border);background:var(--surface-2);transition:all .25s var(--ease);}
+.bankPick:hover{border-color:var(--border-strong);transform:translateY(-2px);}
+.bankPick.selected{border-color:#fff;box-shadow:0 0 0 1px #fff;}
+.swatch{width:34px;height:34px;border-radius:9px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:.72rem;color:#fff;}
+.bankName{font-size:.68rem;font-weight:600;color:var(--g300);}
+
+@media (max-width:900px){ .bankGrid{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:680px){ .bankGrid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:480px){ .bankGrid{grid-template-columns:repeat(2,1fr);gap:8px;} .bankPick{padding:11px 8px;} }
