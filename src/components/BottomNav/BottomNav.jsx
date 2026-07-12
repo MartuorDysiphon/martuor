@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutGrid, Plane, Wallet, Home, User } from 'lucide-react';
+import RouteBlur from '../RouteBlur/RouteBlur.jsx';
 import styles from './BottomNav.module.css';
 
 const NAV = [
@@ -26,10 +27,11 @@ function spawnRipple(e) {
   setTimeout(() => ripple.remove(), 650);
 }
 
-export default function BottomNav() {
+export default function BottomNav({ blurActive }) {
   return (
     <nav className={styles.bottomNav}>
       <div className={styles.inner}>
+        <RouteBlur active={blurActive} local />
         {NAV.map(item => (
           <NavLink
             key={item.to}

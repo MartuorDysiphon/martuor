@@ -3,6 +3,7 @@ import { Building2, Search } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './BookAccommodationModal.module.css';
 
 const EMPTY = { destination: '', checkin: '', checkout: '', guests: '2 guests' };
 
@@ -22,7 +23,7 @@ export default function BookAccommodationModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Building2 />} title="Book accommodation">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Destination</label><input type="text" placeholder="City or property name" value={form.destination} onChange={e => setForm({ ...form, destination: e.target.value })} required /></div>
         <div className="formRow">
           <div className="formGroup"><label>Check-in</label><input type="date" value={form.checkin} onChange={e => setForm({ ...form, checkin: e.target.value })} required /></div>

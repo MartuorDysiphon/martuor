@@ -1,11 +1,12 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { useUser, UserButton } from '@clerk/clerk-react';
 import {
   ChevronRight, LayoutGrid, IdCard, Plane, Wallet, Home, Briefcase,
   GraduationCap, Utensils, Layers
 } from 'lucide-react';
 import { useAppData } from '../../context/AppDataContext.jsx';
-import { useModal } from '../../context/ModalContext.jsx';
+import RouteBlur from '../RouteBlur/RouteBlur.jsx';
 import styles from './Sidebar.module.css';
 
 const NAV = [
@@ -20,9 +21,9 @@ const NAV = [
   { to: '/ecosystem', icon: Layers, label: 'Ecosystem' }
 ];
 
-export default function Sidebar({ expanded, onToggle }) {
+export default function Sidebar({ expanded, onToggle, blurActive }) {
   const { data } = useAppData();
-  const { openModal } = useModal();
+  const { user } = useUser();
 
   const badgeValue = (key) => {
     if (key === 'documents') return data.documents.length;
@@ -34,12 +35,17 @@ export default function Sidebar({ expanded, onToggle }) {
     return '';
   };
 
+  const displayName = user?.fullName || user?.firstName || data.user.name;
+  const displayEmail = user?.primaryEmailAddress?.emailAddress || data.user.email;
+
   return (
     <aside className={`${styles.sidebar} ${expanded ? styles.expanded : ''}`}>
+      <RouteBlur active={blurActive} local />
       <div className={styles.sideTop}>
         <NavLink to="/" className={styles.logo}>
-          <div className={styles.logoMark}>M</div>
-          <span className={styles.logoText}>Martuor</span>
+          <div className={styles.logoMark}>
+            <img src="./martuor.png" alt="Martuor" />
+          </div>
         </NavLink>
         <button className={styles.sideToggle} onClick={onToggle} title="Expand sidebar">
           <ChevronRight />
@@ -60,11 +66,13 @@ export default function Sidebar({ expanded, onToggle }) {
 
       <hr className={styles.divider} />
 
-      <div className={styles.user} onClick={() => openModal('profileEdit')}>
-        <div className={styles.avatar}>{data.user.avatar}</div>
+      <div className={styles.user}>
+        <div className={styles.avatarSlot}>
+          <UserButton afterSignOutUrl="/" appearance={{ elements: { avatarBox: styles.avatarBox } }} />
+        </div>
         <div className={styles.userInfo}>
-          <div className={styles.name}>{data.user.name}</div>
-          <div className={styles.email}>{data.user.email}</div>
+          <div className={styles.name}>{displayName}</div>
+          <div className={styles.email}>{displayEmail}</div>
         </div>
       </div>
     </aside>

@@ -3,6 +3,7 @@ import { GraduationCap, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './ApplyUniversityModal.module.css';
 
 const UNIS = ['University of Cape Town', 'Stellenbosch University', 'University of Pretoria', 'University of the Witwatersrand', 'University of Melbourne', 'University of Cambridge'];
 const EMPTY = { university: UNIS[0], program: '', statement: '' };
@@ -23,7 +24,7 @@ export default function ApplyUniversityModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<GraduationCap />} title="Apply to varsity">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Institution</label>
           <select value={form.university} onChange={e => setForm({ ...form, university: e.target.value })}>
             {UNIS.map(u => <option key={u}>{u}</option>)}

@@ -3,6 +3,7 @@ import { Pencil, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './EditWorkModal.module.css';
 
 export default function EditWorkModal() {
   const { openId, payload, closeModal } = useModal();
@@ -23,7 +24,7 @@ export default function EditWorkModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Pencil />} title="Edit job">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Job title</label><input type="text" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} required /></div>
         <div className="formGroup"><label>Company</label><input type="text" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} /></div>
         <div className="formGroup"><label>Rate</label><input type="text" value={form.rate} onChange={e => setForm({ ...form, rate: e.target.value })} /></div>

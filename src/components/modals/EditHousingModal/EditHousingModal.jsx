@@ -3,6 +3,7 @@ import { Pencil, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './EditHousingModal.module.css';
 
 export default function EditHousingModal() {
   const { openId, payload, closeModal } = useModal();
@@ -23,7 +24,7 @@ export default function EditHousingModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Pencil />} title="Edit property">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Property type</label>
           <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
             <option>Apartment</option><option>House</option><option>Studio</option><option>Room</option><option>Villa</option>

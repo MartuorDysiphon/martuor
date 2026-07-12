@@ -3,6 +3,7 @@ import { Home, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './ListHousingModal.module.css';
 
 const EMPTY = { type: 'Apartment', location: '', price: '', currency: 'ZAR', beds: 2, baths: 1, desc: '' };
 
@@ -22,7 +23,7 @@ export default function ListHousingModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Home />} title="List property">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Property type</label>
           <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
             <option>Apartment</option><option>House</option><option>Studio</option><option>Room</option><option>Villa</option>

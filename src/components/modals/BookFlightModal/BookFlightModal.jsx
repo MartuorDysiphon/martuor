@@ -3,6 +3,7 @@ import { Plane, Search } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './BookFlightModal.module.css';
 
 const EMPTY = { from: '', to: '', depart: '', ret: '', passengers: '2 adults' };
 
@@ -22,7 +23,7 @@ export default function BookFlightModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Plane />} title="Book a flight">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formRow">
           <div className="formGroup"><label>From</label><input type="text" placeholder="e.g. Cape Town (CPT)" value={form.from} onChange={e => setForm({ ...form, from: e.target.value })} required /></div>
           <div className="formGroup"><label>To</label><input type="text" placeholder="e.g. Johannesburg (JNB)" value={form.to} onChange={e => setForm({ ...form, to: e.target.value })} required /></div>

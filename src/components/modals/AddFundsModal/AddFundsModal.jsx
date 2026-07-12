@@ -4,6 +4,7 @@ import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
 import { BANKS } from '../../../data/constants.js';
+import styles from './AddFundsModal.module.css';
 
 export default function AddFundsModal() {
   const { openId, closeModal } = useModal();
@@ -23,7 +24,7 @@ export default function AddFundsModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Wallet />} title="Add funds">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Amount (ZAR)</label><input type="number" step="0.01" placeholder="0.00" value={amount} onChange={e => setAmount(e.target.value)} required /></div>
         <div className="formGroup"><label>From account</label>
           <select value={cardId} onChange={e => setCardId(e.target.value)}>

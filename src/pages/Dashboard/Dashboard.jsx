@@ -1,4 +1,5 @@
 import React from 'react';
+import { useUser } from '@clerk/clerk-react';
 import { Zap, PlaneTakeoff, Home, Briefcase, GraduationCap, Clock, Inbox, TrendingUp } from 'lucide-react';
 import { useAppData } from '../../context/AppDataContext.jsx';
 import { useModal } from '../../context/ModalContext.jsx';
@@ -7,6 +8,8 @@ import styles from './Dashboard.module.css';
 export default function Dashboard() {
   const { data, deleteTrip, showToast } = useAppData();
   const { openModal } = useModal();
+  const { user } = useUser();
+  const firstName = user?.firstName || data.user.name.split(' ')[0];
 
   const total = data.balance.total;
   const currentHousing = data.housing.find(h => h.status === 'current');
@@ -47,7 +50,7 @@ export default function Dashboard() {
       <div className="pageHeader">
         <div>
           <div className="eyebrow">Howzit</div>
-          <h1>Welcome back, {data.user.name.split(' ')[0]}</h1>
+          <h1>Welcome back, {firstName}</h1>
           <p>Here's what's happening across your life, all in one place.</p>
         </div>
         <div className="pageActions">

@@ -1,7 +1,6 @@
 import React from 'react';
 
 import QuickActionModal from './QuickActionModal/QuickActionModal.jsx';
-import ProfileEditModal from './ProfileEditModal/ProfileEditModal.jsx';
 import DocumentViewModal from './DocumentViewModal/DocumentViewModal.jsx';
 import AddDocumentModal from './AddDocumentModal/AddDocumentModal.jsx';
 import EditDocumentModal from './EditDocumentModal/EditDocumentModal.jsx';
@@ -28,7 +27,6 @@ export default function ModalHost() {
   return (
     <>
       <QuickActionModal />
-      <ProfileEditModal />
       <DocumentViewModal />
       <AddDocumentModal />
       <EditDocumentModal />

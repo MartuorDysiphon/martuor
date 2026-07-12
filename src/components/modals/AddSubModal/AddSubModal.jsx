@@ -3,6 +3,7 @@ import { CalendarSync, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './AddSubModal.module.css';
 
 const EMPTY = { name: '', cost: '', cycle: 'Monthly' };
 
@@ -21,7 +22,7 @@ export default function AddSubModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<CalendarSync />} title="Add a subscription">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Service name</label><input type="text" placeholder="e.g. Netflix, DStv, Spotify" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required /></div>
         <div className="formRow">
           <div className="formGroup"><label>Monthly cost (ZAR)</label><input type="number" placeholder="199" value={form.cost} onChange={e => setForm({ ...form, cost: e.target.value })} required /></div>

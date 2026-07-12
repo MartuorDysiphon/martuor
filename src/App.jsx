@@ -3,7 +3,6 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 
 import Sidebar from './components/Sidebar/Sidebar.jsx';
 import BottomNav from './components/BottomNav/BottomNav.jsx';
-import RouteBlur from './components/RouteBlur/RouteBlur.jsx';
 import ToastContainer from './components/ToastContainer/ToastContainer.jsx';
 
 import Dashboard from './pages/Dashboard/Dashboard.jsx';
@@ -47,8 +46,7 @@ export default function App() {
 
   return (
     <div className={styles.appWrapper}>
-      <RouteBlur active={blurActive} />
-      <Sidebar expanded={sidebarExpanded} onToggle={() => setSidebarExpanded(e => !e)} />
+      <Sidebar expanded={sidebarExpanded} onToggle={() => setSidebarExpanded(e => !e)} blurActive={blurActive} />
       <main className={`${styles.mainContent} ${sidebarExpanded ? styles.shifted : ''}`}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
@@ -62,7 +60,7 @@ export default function App() {
           <Route path="/ecosystem" element={<Ecosystem />} />
         </Routes>
       </main>
-      <BottomNav />
+      <BottomNav blurActive={blurActive} />
       <ToastContainer />
       <ModalHost />
     </div>

@@ -23,14 +23,14 @@ export function AppDataProvider({ children }) {
   }, []);
   const dismissToast = useCallback((id) => setToasts(prev => prev.filter(t => t.id !== id)), []);
 
-  // const nextIdFor = (key) => {
-  //   let val;
-  //   setData(prev => {
-  //     val = prev.nextId[key];
-  //     return { ...prev, nextId: { ...prev.nextId, [key]: prev.nextId[key] + 1 } };
-  //   });
-  //   return val;
-  // };
+  const nextIdFor = (key) => {
+    let val;
+    setData(prev => {
+      val = prev.nextId[key];
+      return { ...prev, nextId: { ...prev.nextId, [key]: prev.nextId[key] + 1 } };
+    });
+    return val;
+  };
 
   // ---- Documents ----
   const addDocument = (doc) => {

@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './FindGigModal.module.css';
 
 const EMPTY = { search: '', location: '', budget: 'Any' };
 
@@ -22,7 +23,7 @@ export default function FindGigModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Search />} title="Find a gig">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>What are you looking for?</label><input type="text" placeholder="e.g. Design, cleaning, tutoring" value={form.search} onChange={e => setForm({ ...form, search: e.target.value })} required /></div>
         <div className="formGroup"><label>Location</label><input type="text" placeholder="City or remote" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} /></div>
         <div className="formGroup"><label>Budget range</label>

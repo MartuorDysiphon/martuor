@@ -3,6 +3,7 @@ import { Pencil, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './EditDocumentModal.module.css';
 
 const DOC_TYPES = ['Passport', 'South African ID', 'Visa', 'Academic certificate', 'Employment letter', 'Driving licence'];
 
@@ -25,7 +26,7 @@ export default function EditDocumentModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Pencil />} title="Edit document">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Document type</label>
           <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
             {DOC_TYPES.map(t => <option key={t}>{t}</option>)}

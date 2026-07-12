@@ -3,6 +3,7 @@ import { Smartphone, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './BuyAirtimeModal.module.css';
 
 const EMPTY = { network: 'Vodacom', type: 'Airtime', number: '', amount: 'R50' };
 
@@ -23,7 +24,7 @@ export default function BuyAirtimeModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Smartphone />} title="Buy airtime & data">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Network</label>
           <select value={form.network} onChange={e => setForm({ ...form, network: e.target.value })}>
             <option>Vodacom</option><option>MTN</option><option>Cell C</option><option>Telkom</option><option>Rain</option>

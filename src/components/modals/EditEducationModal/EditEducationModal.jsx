@@ -3,6 +3,7 @@ import { Pencil, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './EditEducationModal.module.css';
 
 export default function EditEducationModal() {
   const { openId, payload, closeModal } = useModal();
@@ -23,7 +24,7 @@ export default function EditEducationModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Pencil />} title="Edit application">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Institution</label><input type="text" value={form.university} onChange={e => setForm({ ...form, university: e.target.value })} required /></div>
         <div className="formGroup"><label>Program</label><input type="text" value={form.program} onChange={e => setForm({ ...form, program: e.target.value })} /></div>
         <div className="formGroup"><label>Status</label>

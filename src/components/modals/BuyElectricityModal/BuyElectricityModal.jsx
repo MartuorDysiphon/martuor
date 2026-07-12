@@ -3,6 +3,7 @@ import { Zap, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './BuyElectricityModal.module.css';
 
 const EMPTY = { provider: 'Eskom Prepaid', meter: '', amount: '' };
 
@@ -22,7 +23,7 @@ export default function BuyElectricityModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Zap />} title="Buy electricity">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Provider</label>
           <select value={form.provider} onChange={e => setForm({ ...form, provider: e.target.value })}>
             <option>Eskom Prepaid</option><option>City Power (Joburg)</option><option>City of Cape Town</option><option>Ethekwini (Durban)</option><option>Tshwane</option>

@@ -3,6 +3,7 @@ import { Ticket, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './BuyVoucherModal.module.css';
 
 const EMPTY = { type: '1ForYou / 1Voucher', amount: 'R50' };
 
@@ -23,7 +24,7 @@ export default function BuyVoucherModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Ticket />} title="Buy a voucher">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Voucher type</label>
           <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
             <option>1ForYou / 1Voucher</option><option>OTT Voucher</option><option>Blu Voucher</option><option>EasyPay</option><option>Ringa Voucher</option>

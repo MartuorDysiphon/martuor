@@ -3,6 +3,7 @@ import { Briefcase, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './PostJobModal.module.css';
 
 const EMPTY = { title: '', company: 'Private client', desc: '', rate: '', location: '' };
 
@@ -22,7 +23,7 @@ export default function PostJobModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Briefcase />} title="Post a job">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Job title</label><input type="text" placeholder="e.g. Cleaner, Tutor, Developer" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} required /></div>
         <div className="formGroup"><label>Company / client</label><input type="text" placeholder="Company name" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} /></div>
         <div className="formGroup"><label>Description</label><textarea rows="3" placeholder="Describe the role..." value={form.desc} onChange={e => setForm({ ...form, desc: e.target.value })} /></div>

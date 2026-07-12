@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './SearchHousingModal.module.css';
 
 const EMPTY = { location: '', min: '', max: '', type: 'Any' };
 
@@ -22,7 +23,7 @@ export default function SearchHousingModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Search />} title="Search housing">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Location</label><input type="text" placeholder="City, suburb" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} required /></div>
         <div className="formRow">
           <div className="formGroup"><label>Min price</label><input type="number" placeholder="0" value={form.min} onChange={e => setForm({ ...form, min: e.target.value })} /></div>

@@ -3,6 +3,7 @@ import { FilePlus, Upload } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './AddDocumentModal.module.css';
 
 const DOC_TYPES = ['Passport', 'South African ID', 'Visa', 'Academic certificate', 'Employment letter', 'Driving licence'];
 
@@ -24,7 +25,7 @@ export default function AddDocumentModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<FilePlus />} title="Add document">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Document type</label>
           <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
             {DOC_TYPES.map(t => <option key={t}>{t}</option>)}

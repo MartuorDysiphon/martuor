@@ -3,6 +3,7 @@ import { Receipt, Check } from 'lucide-react';
 import Modal from '../../Modal/Modal.jsx';
 import { useModal } from '../../../context/ModalContext.jsx';
 import { useAppData } from '../../../context/AppDataContext.jsx';
+import styles from './PayAccountModal.module.css';
 
 const EMPTY = { biller: 'DStv', ref: '', amount: '' };
 
@@ -22,7 +23,7 @@ export default function PayAccountModal() {
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} icon={<Receipt />} title="Pay an account">
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className={styles.body}>
         <div className="formGroup"><label>Biller</label>
           <select value={form.biller} onChange={e => setForm({ ...form, biller: e.target.value })}>
             <option>DStv</option><option>Municipal account</option><option>Traffic fines (AARTO)</option><option>Telkom account</option><option>School / university fees</option><option>Medical aid</option>
