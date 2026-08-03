@@ -38,7 +38,7 @@
 .heroLogo{height:100px;overflow:hidden;display:flex;margin-bottom:44px;}
 .heroLogo img{height:100px;width:auto;display:block;}
 .hero h1{
-  font-family:var(--font-d);font-weight:600;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);
+  font-family:var(--font-d);font-weight:600;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.1rem);
   letter-spacing:-.03em;color:var(--white);line-height:1.12;margin-bottom:18px;
 }
 .heroTagline{color:var(--g400);font-size:.92rem;line-height:1.7;margin-bottom:40px;}

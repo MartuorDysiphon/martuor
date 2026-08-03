@@ -12,7 +12,9 @@ export default function EditWorkModal() {
   const w = data.work.find(x => x.id === payload);
   const [form, setForm] = useState(null);
 
-  useEffect(() => { if (w) setForm({ title: w.title, company: w.company || '', rate: w.rate || '', location: w.location || '', status: w.status }); }, [w && w.id, isOpen]);
+  useEffect(() => { 
+    if (w) setForm({ title: w.title, company: w.company || '', rate: w.rate || '', location: w.location || '', status: w.status }); 
+  }, [w, isOpen]); // Fixed: added w as dependency
 
   if (!w || !form) return null;
 

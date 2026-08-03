@@ -5,8 +5,8 @@ import {
 } from 'lucide-react';
 import { useAppData } from '../../context/AppDataContext.jsx';
 import { useModal } from '../../context/ModalContext.jsx';
-import { FX_RATES, TX_ICONS } from '../../data/constants.js';
-import { Icon } from '../../data/iconMap.jsx';
+import { FX_RATES } from '../../data/constants.js'; // Removed TX_ICONS
+// Removed Icon import
 import BankCard from '../../components/BankCard/BankCard.jsx';
 import styles from './Finance.module.css';
 
@@ -82,7 +82,7 @@ export default function Finance() {
   return (
     <section className={`pageAnim ${styles.page}`}>
       <div className="pageHeader">
-        <div><h1>Financial system</h1><p>Every account, one platform. No more app-hopping.</p></div>
+        <div><h1>Financial system</h1><p>Every account, one platform. No more app hopping.</p></div>
         <div className="pageActions">
           <button className="btn btnPrimary btnSm" onClick={() => openModal('addFunds')}><Plus /> Add funds</button>
           <button className="btn btnOutline btnSm" onClick={() => openModal('addAccount')}><CreditCard /> Add account</button>

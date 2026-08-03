@@ -4,7 +4,7 @@ import { IdCard, Wallet, Plane, ShieldCheck } from 'lucide-react';
 import styles from './AuthGate.module.css';
 
 const HIGHLIGHTS = [
-  { icon: IdCard, title: 'Identity, sorted', text: 'Passports, IDs and visas — verified and always on hand.' },
+  { icon: IdCard, title: 'Identity, sorted', text: 'Passports, IDs and visas. Verified and always on hand.' },
   { icon: Wallet, title: 'Every account, one place', text: 'Cards, FX, bills and subscriptions without the app-hopping.' },
   { icon: Plane, title: 'Move freely', text: 'Book flights and stays, manage every trip from one screen.' }
 ];
@@ -35,9 +35,9 @@ export default function AuthGate({ children }) {
                 <div className={styles.heroLogo}>
                   <img src="./martuor.png" alt="Martuor" />
                 </div>
-                <h1>Your life, one platform.</h1>
+                <h1>Your life, all in one Platform.</h1>
                 <p className={styles.heroTagline}>
-                  Identity, travel, money, housing, work and study — Martuor brings
+                  Identity, travel, money, housing, work and study. Martuor brings
                   every part of living across borders into a single, secure account.
                 </p>
                 <ul className={styles.highlights}>
@@ -81,10 +81,11 @@ export default function AuthGate({ children }) {
                       },
                       elements: {
                         rootBox: { width: '100%' },
-                        card: { boxShadow: 'none', background: 'transparent', width: '100%', padding: 0 },
+                        card: { boxShadow: 'none', background: 'transparent', width: '100%', padding: '20px' },
                         header: { display: 'none' },
                         socialButtonsBlockButton: {
-                          background: '#17171b', border: '1.5px solid rgba(255,255,255,.09)', borderRadius: '100px'
+                          background: '#f2f2f4', border: '1.5px solid rgba(255,255,255,.09)', borderRadius: '100px', color: '#000000',
+                          '&:hover': { background: 'linear-gradient(to bottom, #000000, #009db8 50%, #009db8)', color: '#ffffff' }
                         },
                         formButtonPrimary: {
                           background: '#ffffff', color: '#000000', borderRadius: '100px',

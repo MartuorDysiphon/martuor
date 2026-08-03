@@ -14,7 +14,9 @@ export default function EditDocumentModal() {
   const doc = data.documents.find(d => d.id === payload);
   const [form, setForm] = useState(null);
 
-  useEffect(() => { if (doc) setForm({ type: doc.type, title: doc.title, ref: doc.ref || '', status: doc.status }); }, [doc && doc.id, isOpen]);
+  useEffect(() => { 
+    if (doc) setForm({ type: doc.type, title: doc.title, ref: doc.ref || '', status: doc.status }); 
+  }, [doc, isOpen]); // Fixed: added doc as dependency
 
   if (!doc || !form) return null;
 

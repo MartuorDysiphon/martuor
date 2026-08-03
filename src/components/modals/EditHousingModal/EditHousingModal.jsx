@@ -12,7 +12,9 @@ export default function EditHousingModal() {
   const h = data.housing.find(x => x.id === payload);
   const [form, setForm] = useState(null);
 
-  useEffect(() => { if (h) setForm({ type: h.type, location: h.location, price: h.price, currency: h.currency, status: h.status, description: h.description || '' }); }, [h && h.id, isOpen]);
+  useEffect(() => { 
+    if (h) setForm({ type: h.type, location: h.location, price: h.price, currency: h.currency, status: h.status, description: h.description || '' }); 
+  }, [h, isOpen]); // Fixed: added h as dependency
 
   if (!h || !form) return null;
 

@@ -12,7 +12,9 @@ export default function EditEducationModal() {
   const ed = data.education.find(x => x.id === payload);
   const [form, setForm] = useState(null);
 
-  useEffect(() => { if (ed) setForm({ university: ed.university, program: ed.program, status: ed.status }); }, [ed && ed.id, isOpen]);
+  useEffect(() => { 
+    if (ed) setForm({ university: ed.university, program: ed.program, status: ed.status }); 
+  }, [ed, isOpen]); // Fixed: added ed as dependency
 
   if (!ed || !form) return null;
 
